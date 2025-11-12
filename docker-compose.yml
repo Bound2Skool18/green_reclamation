@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: green-ai-simulation
+    volumes:
+      - ./data:/app/data
+    command: ["python", "main.py"]
+
+  frontend:
+    build:
+      context: ./dashboard
+      dockerfile: Dockerfile.frontend
+    container_name: green-dashboard
+    ports:
+      - "5173:4173"
+    depends_on:
+      - backend
